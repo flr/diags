@@ -11,6 +11,7 @@ Description: Stock assessment is conducted main using a variety of standalone
     programs, i.e. as well as reading in data from a variety of file formats it also
     provides methods for writing data in the same file formats.This package provides
     methods to work with CPUE data from a variety of fish stock assessment programs.
+Encoding: UTF-8
 License: GPL-2
 Depends:
     R(>= 2.15.1),
@@ -21,7 +22,10 @@ Suggests:
     GGally,
     knitr,
     corrplot,
-    rmarkdown
+    rmarkdown,
+    future,
+    future.apply,
+    jsonlite
 VignetteBuilder: knitr
 Collate:
     'diags-2box.R'
@@ -77,4 +81,7 @@ Collate:
     'ss2jabba.R'
     'xval.R'
     'EqSim.R'
+    'parallel-io.R'
+    'longrun-io.R'
+    'task-runner.R'
 RoxygenNote: 6.1.1

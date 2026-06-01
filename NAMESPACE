@@ -2,4 +2,8 @@
 
 export(diags.vpa2box)
 export(fget)
+export(parallelLapply)
 export(read.vpa2box)
+export(readLongrunStatus)
+export(runDiagTasks)
+export(writeLongrunStatus)
