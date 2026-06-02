@@ -84,4 +84,8 @@ Collate:
     'parallel-io.R'
     'longrun-io.R'
     'task-runner.R'
+    'utils-null.R'
+    'study-bundle.R'
+    'strand-scenario.R'
+    'strand-plot-opts.R'
 RoxygenNote: 6.1.1
