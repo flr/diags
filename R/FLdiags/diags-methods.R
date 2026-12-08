@@ -41,9 +41,36 @@ setMethod('diags',  signature(object='character',method="character"), function(o
          as=diagUaspic(object,...),
          bs=diagUbsp(  object,...),
          mf=diagUmfcl( object,...),
-         ss=diagUss(   object,...),
+         ss=if (requireNamespace("sstruth", quietly = TRUE))
+              sstruth::diagSS(object, ...) else diagUss(object, ...),
          sa=diagUsam(  object,...))
 })
+
+setMethod("diags", signature(object = "list", method = "character"),
+          function(object, method, ...) {
+            if (!requireNamespace("sstruth", quietly = TRUE))
+              stop("diags() for a list needs the sstruth package.", call. = FALSE)
+            m <- tolower(method[1])
+            if (startsWith(m, "ja"))
+              return(sstruth::diagJabba(object, ...))
+            if (startsWith(m, "ss")) {
+              ssdir <- if (!is.null(object$ssDir)) object$ssDir else object$path
+              if (is.null(ssdir) || is.na(ssdir))
+                stop("For method='ss', list input must contain ssDir or path.")
+              return(sstruth::diagSS(ssdir, ...))
+            }
+            stop("Unsupported list input method: ", method)
+          })
+
+setMethod("diags", signature(object = "data.frame", method = "character"),
+          function(object, method, residual_col = "residual", se_col = "se", ...) {
+            if (!requireNamespace("sstruth", quietly = TRUE))
+              stop("diags() for a data.frame needs the sstruth package.", call. = FALSE)
+            m <- tolower(method[1])
+            if (!startsWith(m, "st"))
+              stop("For data.frame, use method='standard'.")
+            sstruth::diagStandard(object, residual_col = residual_col, se_col = se_col)
+          })
 
 setGeneric('diagUsam',    function(x,...) standardGeneric('diagUsam'))
 setGeneric('diagUss',     function(x,...) standardGeneric('diagUss'))

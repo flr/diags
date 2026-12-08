@@ -124,36 +124,45 @@
 #   
 #   res^0.5}
 
-setGeneric('pe',  function(obs,hat,...) standardGeneric('pe'))
-setMethod('pe', signature(obs='FLQuant',hat='FLQuant'), function(obs,hat) {
-        
-   mf =model.frame(FLQuants(obs=obs,hat=hat))
-   nms=names(mf)
-   names(mf)[1]="quant"
-  
-   if (dims(obs)$iter>dims(hat)$iter)
-     hat=propagate(hat,dims(obs)$iter)
-   if (dims(hat)$iter>dims(obs)$iter)
-     obs=propagate(obs,dims(hat)$iter)
-   
-   if (max(dims(obs)$iter,dims(hat)$iter)>1)
-      res=as(t(daply(mf,.(quant,season,unit,area,iter),with, pe(obs,hat))),"FLPar")
-   else
-      res=FLPar(daply(mf,.(quant,season,unit,area,iter),with, pe(obs,hat)),units="NA")
-         
-   res})
+# Same formals as FLCore::pe so S4 generics merge across FLR packages.
+if (!isGeneric("pe")) {
+  setGeneric("pe", function(object, eq, ...) standardGeneric("pe"))
+}
+setMethod("pe", signature(object = "FLQuant", eq = "FLQuant"),
+          function(object, eq, ...) {
+            obs <- object
+            hat <- eq
+            mf <- model.frame(FLQuants(obs = obs, hat = hat))
+            names(mf)[1] <- "quant"
 
-setMethod('pe', signature(obs='numeric',hat='numeric'),
-          function(obs,hat) {
-            c(mae   =mae( obs,hat),
-              mape  =mape(obs,hat),
-              mase  =mase(obs,hat),
-              theil =theil(obs,hat),
-              rmse  =rmse(obs,hat),
-              cor   =cor( obs,hat),
-              cov   =cov( obs,hat),
-              sd.obs=var( obs)^0.5,
-              sd.hat=var( hat)^0.5)
+            if (dims(obs)$iter > dims(hat)$iter)
+              hat <- propagate(hat, dims(obs)$iter)
+            if (dims(hat)$iter > dims(obs)$iter)
+              obs <- propagate(obs, dims(hat)$iter)
+
+            if (max(dims(obs)$iter, dims(hat)$iter) > 1)
+              res <- as(t(daply(mf, .(quant, season, unit, area, iter),
+                                with, pe(obs, hat))), "FLPar")
+            else
+              res <- FLPar(daply(mf, .(quant, season, unit, area, iter),
+                                 with, pe(obs, hat)), units = "NA")
+
+            res
+          })
+
+setMethod("pe", signature(object = "numeric", eq = "numeric"),
+          function(object, eq, ...) {
+            obs <- object
+            hat <- eq
+            c(mae    = mae(obs, hat),
+              mape   = mape(obs, hat),
+              mase   = mase(obs, hat),
+              theil  = theil(obs, hat),
+              rmse   = rmse(obs, hat),
+              cor    = cor(obs, hat),
+              cov    = cov(obs, hat),
+              sd.obs = var(obs)^0.5,
+              sd.hat = var(hat)^0.5)
           })
 
 

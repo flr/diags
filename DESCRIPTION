@@ -17,6 +17,7 @@ Depends:
     R(>= 2.15.1),
 Suggests:
     methods,
+    sstruth,
     RCurl,
     gam,
     GGally,
@@ -88,4 +89,5 @@ Collate:
     'study-bundle.R'
     'strand-scenario.R'
     'strand-plot-opts.R'
+    'FLdiags/diags-methods.R'
 RoxygenNote: 6.1.1

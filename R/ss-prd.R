@@ -75,7 +75,7 @@ getRefpts<-function(object,value=TRUE){
   rf[ifelse(value,1,2),]}
 
 hat<-function(ssb,r,k,p) productionFn(ssb,r,k,p)
- pe<-function(year,ssb,catch,hat){
+logPe<-function(year,ssb,catch,hat){
   data.frame(year=year[-length(year)],
              pe=log((ssb[-1]+catch[-length(ssb)]-hat[-length(ssb)])/ssb[-length(ssb)]))}
 
