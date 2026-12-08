@@ -20,6 +20,7 @@ utils::globalVariables(c("ldply"))
 #' @return a \code{data.frame} with observed and fitted values by CPUE series.
 #' @docType methods
 #' @rdname diags
+#' @export
 #' 
 #' @examples
 #' \dontrun{
@@ -73,6 +74,21 @@ setMethod("diags", signature(object = "data.frame", method = "character"),
           })
 
 setGeneric('diagUsam',    function(x,...) standardGeneric('diagUsam'))
+
+#' @title diagUss
+#'
+#' @description
+#' Reads CPUE diagnostics from an SS3 results directory.
+#'
+#' @param x directory containing SS3 output
+#' @param ... any other arguments
+#'
+#' @return an \code{data.frame} object
+#' @aliases diagUss-method diagUss,character-method
+#'
+#' @export
+#' @rdname diagUss
+#'
 setGeneric('diagUss',     function(x,...) standardGeneric('diagUss'))
 setGeneric('diagUmfcl',   function(x,...) standardGeneric('diagUmfcl'))
 setGeneric('diagUbsp',    function(x,...) standardGeneric('diagUbsp'))
